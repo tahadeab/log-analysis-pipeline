@@ -1,0 +1,18 @@
+# ------------------------------------------------------------------
+# Mock Event Producer image
+# ------------------------------------------------------------------
+FROM python:3.12-slim
+
+ENV PYTHONDONTWRITEBYTECODE=1 \
+    PYTHONUNBUFFERED=1
+
+WORKDIR /app
+
+COPY requirements.txt .
+RUN pip install --no-cache-dir -r requirements.txt
+
+COPY app ./app
+COPY scripts ./scripts
+
+# The producer runs continuously against the API service.
+CMD ["python", "-m", "scripts.mock_producer", "docker"]
