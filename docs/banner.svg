@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="320" viewBox="0 0 1280 320" role="img" aria-label="Log Analysis Pipeline">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#052e16"/>
+      <stop offset="100%" stop-color="#16a34a"/>
+    </linearGradient>
+  </defs>
+  <rect width="1280" height="320" rx="24" fill="url(#g)"/>
+  <circle cx="1150" cy="40" r="140" fill="#ffffff" fill-opacity="0.06"/>
+  <circle cx="1210" cy="280" r="180" fill="#ffffff" fill-opacity="0.05"/>
+  <text x="56" y="118" font-family="Segoe UI, Arial, sans-serif" font-size="56" font-weight="800" fill="#ffffff">Log Analysis Pipeline</text>
+  <text x="56" y="170" font-family="Segoe UI, Arial, sans-serif" font-size="24" font-weight="400" fill="#ffffff" fill-opacity="0.85">Real-time distributed log analytics · FastAPI + Redis + ClickHouse</text>
+  <rect x="56" y="214" width="108" height="40" rx="20" fill="#ffffff" fill-opacity="0.12" stroke="#ffffff" stroke-opacity="0.25"/><text x="110" y="240" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="18" font-weight="600" fill="#ffffff">Python</text><rect x="176" y="214" width="120" height="40" rx="20" fill="#ffffff" fill-opacity="0.12" stroke="#ffffff" stroke-opacity="0.25"/><text x="236" y="240" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="18" font-weight="600" fill="#ffffff">FastAPI</text><rect x="308" y="214" width="156" height="40" rx="20" fill="#ffffff" fill-opacity="0.12" stroke="#ffffff" stroke-opacity="0.25"/><text x="386" y="240" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="18" font-weight="600" fill="#ffffff">ClickHouse</text><rect x="476" y="214" width="144" height="40" rx="20" fill="#ffffff" fill-opacity="0.12" stroke="#ffffff" stroke-opacity="0.25"/><text x="548" y="240" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="18" font-weight="600" fill="#ffffff">WebSocket</text>
+</svg>
