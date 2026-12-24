@@ -3,6 +3,7 @@
 # Real-Time Distributed Log Analysis Pipeline
 
 [![CI](https://github.com/tahadeab/log-analysis-pipeline/actions/workflows/ci.yml/badge.svg)](https://github.com/tahadeab/log-analysis-pipeline/actions/workflows/ci.yml)
+[![Docker Publish](https://github.com/tahadeab/log-analysis-pipeline/actions/workflows/docker-publish.yml/badge.svg)](https://github.com/tahadeab/log-analysis-pipeline/actions/workflows/docker-publish.yml)
 
 [![Python 3.11+](https://img.shields.io/badge/python-3.11%2B-blue.svg)](https://www.python.org/downloads/)
 [![FastAPI](https://img.shields.io/badge/FastAPI-005571?logo=fastapi)](https://fastapi.tiangolo.com/)
