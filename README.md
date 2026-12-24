@@ -8,7 +8,7 @@
 [![FastAPI](https://img.shields.io/badge/FastAPI-005571?logo=fastapi)](https://fastapi.tiangolo.com/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
-A production-grade, fully asynchronous **real-time distributed log analysis pipeline** built with Python. Log events flow through a high-throughput async ingestion layer, are buffered on a Redis stream, aggregated and analyzed by a dedicated background worker, persisted to ClickHouse for long-term analytics, and broadcast live to WebSocket clients Γò¼├┤Γö£├ºΓö£Γòó all instrumented with Prometheus metrics and visualized in Grafana.
+A production-grade, fully asynchronous **real-time distributed log analysis pipeline** built with Python. Log events flow through a high-throughput async ingestion layer, are buffered on a Redis stream, aggregated and analyzed by a dedicated background worker, persisted to ClickHouse for long-term analytics, and broadcast live to WebSocket clients — all instrumented with Prometheus metrics and visualized in Grafana.
 
 ## Architecture Overview
 
@@ -51,7 +51,7 @@ flowchart LR
     WS --> CLIENT
 ```
 
-The pipeline follows a strict producerΓò¼├┤Γö£├ºΓö£Γöñconsumer separation. The API layer never blocks on storage or analysis: every incoming event is validated with Pydantic and pushed onto the Redis stream in a single pipeline round-trip, so ingestion latency stays independent of downstream load. A dedicated background worker consumes the stream through a **consumer group**, aggregates events into fixed-size metric buckets, runs the anomaly detection engine, persists results to ClickHouse, and pushes live metrics to connected WebSocket clients.
+The pipeline follows a strict producer–consumer separation. The API layer never blocks on storage or analysis: every incoming event is validated with Pydantic and pushed onto the Redis stream in a single pipeline round-trip, so ingestion latency stays independent of downstream load. A dedicated background worker consumes the stream through a **consumer group**, aggregates events into fixed-size metric buckets, runs the anomaly detection engine, persists results to ClickHouse, and pushes live metrics to connected WebSocket clients.
 
 ## Component Responsibilities
 
@@ -67,7 +67,7 @@ The pipeline follows a strict producerΓò¼├┤Γö£├ºΓö£Γöñconsume
 
 ## Quick Start
 
-The entire stack Γò¼├┤Γö£├ºΓö£Γòó API, worker, Redis, ClickHouse, Prometheus, Grafana, and the mock producer Γò¼├┤Γö£├ºΓö£Γòó is orchestrated with Docker Compose.
+The entire stack — API, worker, Redis, ClickHouse, Prometheus, Grafana, and the mock producer — is orchestrated with Docker Compose.
 
 ```bash
 # 1. Clone the repository
@@ -118,7 +118,7 @@ curl -s -X POST http://localhost:8000/ingest \
   ]' | python -m json.tool
 ```
 
-Response Γò¼├┤Γö£├ºΓö£Γòó a precise acceptance report with the Redis stream entry IDs of every accepted event:
+Response — a precise acceptance report with the Redis stream entry IDs of every accepted event:
 
 ```json
 {
@@ -148,15 +148,15 @@ Each frame carries the current service-level metric buckets together with any an
 
 ## Anomaly Detection Engine
 
-The detector maintains a **sliding window of metric buckets** (60 buckets ╬ô├╢┬úΓö£Γòú 10 seconds by default) for every service and analyzes two signals independently: the HTTP 5xx error rate and the average request latency.
+The detector maintains a **sliding window of metric buckets** (60 buckets × 10 seconds by default) for every service and analyzes two signals independently: the HTTP 5xx error rate and the average request latency.
 
 For each new bucket, the current value is compared against the window mean and standard deviation. When at least ten warm-up samples have accumulated, an alert fires if the **Z-score exceeds the configurable threshold** (default `3.0`), meaning the value deviates by more than three standard deviations from recent behavior:
 
-> `Z = (current Γò¼├┤Γö£┬¼Γö£├Ñ ╬ô├▓┬╝╬ô├▓┬Ñ) / ╬ô├▓┬║Γö£├│`,  alert when `Z Γò¼├┤Γö£┬╜Γö£├ª threshold`
+> `Z = (current − μ) / σ`,  alert when `Z ≥ threshold`
 
 Because statistical methods need historical data before they are trustworthy, the engine also defines **emergency ceilings** that fire immediately regardless of window size: any service whose 5xx error rate crosses **25 %** or whose average latency exceeds **5 000 ms** is flagged critical at once. This protects against catastrophic failures during cold start when the sliding window is still empty.
 
-Repeated alerts for the same metric are suppressed by a **cooldown** (default 30 seconds), which prevents alert storms while a condition persists. All detection parameters Γò¼├┤Γö£├ºΓö£Γòó thresholds, window size, bucket duration, and cooldown Γò¼├┤Γö£├ºΓö£Γòó are exposed as environment variables (`APP_ANOMALY_*`) and can be tuned per deployment without touching code.
+Repeated alerts for the same metric are suppressed by a **cooldown** (default 30 seconds), which prevents alert storms while a condition persists. All detection parameters — thresholds, window size, bucket duration, and cooldown — are exposed as environment variables (`APP_ANOMALY_*`) and can be tuned per deployment without touching code.
 
 ## Prometheus Metrics
 
@@ -165,13 +165,13 @@ The pipeline exports a focused metric family under the `log_pipeline_` prefix:
 | Metric | Type | Labels |
 |---|---|---|
 | `log_pipeline_events_ingested_total` | Counter | `service`, `level` |
-| `log_pipeline_events_rejected_total` | Counter | Γò¼├┤Γö£├ºΓö£Γòó |
-| `log_pipeline_stream_events_processed_total` | Counter | Γò¼├┤Γö£├ºΓö£Γòó |
+| `log_pipeline_events_rejected_total` | Counter | — |
+| `log_pipeline_stream_events_processed_total` | Counter | — |
 | `log_pipeline_error_rate_ratio` | Gauge | `service` |
 | `log_pipeline_latency_ms` | Gauge | `service` |
 | `log_pipeline_anomaly_alerts_total` | Counter | `service`, `alert_type`, `severity` |
-| `log_pipeline_bucket_age_seconds` | Gauge | Γò¼├┤Γö£├ºΓö£Γòó |
-| `log_pipeline_ws_clients` | Gauge | Γò¼├┤Γö£├ºΓö£Γòó |
+| `log_pipeline_bucket_age_seconds` | Gauge | — |
+| `log_pipeline_ws_clients` | Gauge | — |
 
 The included Grafana dashboard (`monitoring/grafana/dashboards/pipeline.json`) renders ingestion throughput, per-service error rates, latency, alert volume, and stream health on a single pane of glass.
 
@@ -185,7 +185,7 @@ Measured with `scripts/benchmark.py` against a local Redis instance (batch inges
 | 50 000 events, 200 events/batch | ~62 000 events/s | ~2.4 ms |
 | 100 000 events, 1 000 events/batch | ~74 000 events/s | ~4.1 ms |
 
-Throughput scales nearly linearly with batch size because a full batch is written to the stream in a **single Redis pipeline round-trip**. On commodity hardware the API consistently sustains tens of thousands of events per second with sub-5 ms p95 latency Γò¼├┤Γö£├ºΓö£Γòó more than adequate for most production logging volumes. Run your own numbers with:
+Throughput scales nearly linearly with batch size because a full batch is written to the stream in a **single Redis pipeline round-trip**. On commodity hardware the API consistently sustains tens of thousands of events per second with sub-5 ms p95 latency — more than adequate for most production logging volumes. Run your own numbers with:
 
 ```bash
 python scripts/benchmark.py --events 100000 --batch 200
@@ -205,7 +205,7 @@ Schema bootstrapping is **idempotent**: the worker creates tables and indices on
 
 ## Testing
 
-The test suite covers models, the anomaly detector, Redis stream operations, and the full HTTP/WebSocket API Γò¼├┤Γö£├ºΓö£Γòó **39 tests**, all passing:
+The test suite covers models, the anomaly detector, Redis stream operations, and the full HTTP/WebSocket API — **39 tests**, all passing:
 
 ```bash
 pytest -q                      # unit + integration tests
@@ -227,23 +227,23 @@ Every push triggers the GitHub Actions workflow in `.github/workflows/ci.yml`, w
 
 ```text
 log-analysis-pipeline/
-Γò¼├┤Γö£ΓòóΓö¼├║Γò¼├┤Γö£ΓòóΓö£├ºΓò¼├┤Γö£ΓòóΓö£├º app/
-Γò¼├┤Γö£ΓòóΓö£ΓîÉ   Γò¼├┤Γö£ΓòóΓö¼├║Γò¼├┤Γö£ΓòóΓö£├ºΓò¼├┤Γö£ΓòóΓö£├º api/            # FastAPI routers: health, ingestion, metrics, WebSocket
-Γò¼├┤Γö£ΓòóΓö£ΓîÉ   Γò¼├┤Γö£ΓòóΓö¼├║Γò¼├┤Γö£ΓòóΓö£├ºΓò¼├┤Γö£ΓòóΓö£├º core/           # Settings (pydantic-settings), logging, exceptions
-Γò¼├┤Γö£ΓòóΓö£ΓîÉ   Γò¼├┤Γö£ΓòóΓö¼├║Γò¼├┤Γö£ΓòóΓö£├ºΓò¼├┤Γö£ΓòóΓö£├º db/
-Γò¼├┤Γö£ΓòóΓö£ΓîÉ   Γò¼├┤Γö£ΓòóΓö¼├║Γò¼├┤Γö£ΓòóΓö£├ºΓò¼├┤Γö£ΓòóΓö£├º models/         # Pydantic models: LogEvent, MetricBucket, AnomalyAlert
-Γò¼├┤Γö£ΓòóΓö£ΓîÉ   Γò¼├┤Γö£ΓòóΓö¼├║Γò¼├┤Γö£ΓòóΓö£├ºΓò¼├┤Γö£ΓòóΓö£├º services/       # Redis, ClickHouse, anomaly detector, WS manager, metrics
-Γò¼├┤Γö£ΓòóΓö£ΓîÉ   Γò¼├┤Γö£ΓòóΓö£ΓòóΓò¼├┤Γö£ΓòóΓö£├ºΓò¼├┤Γö£ΓòóΓö£├º workers/        # StreamWorker background task
-Γò¼├┤Γö£ΓòóΓö¼├║Γò¼├┤Γö£ΓòóΓö£├ºΓò¼├┤Γö£ΓòóΓö£├º scripts/
-Γò¼├┤Γö£ΓòóΓö£ΓîÉ   Γò¼├┤Γö£ΓòóΓö¼├║Γò¼├┤Γö£ΓòóΓö£├ºΓò¼├┤Γö£ΓòóΓö£├º mock_producer.py   # Realistic traffic generator
-Γò¼├┤Γö£ΓòóΓö£ΓîÉ   Γò¼├┤Γö£ΓòóΓö¼├║Γò¼├┤Γö£ΓòóΓö£├ºΓò¼├┤Γö£ΓòóΓö£├º benchmark.py       # Throughput benchmark
-Γò¼├┤Γö£ΓòóΓö£ΓîÉ   Γò¼├┤Γö£ΓòóΓö£ΓòóΓò¼├┤Γö£ΓòóΓö£├ºΓò¼├┤Γö£ΓòóΓö£├º e2e_test.py        # End-to-end verification against real Redis
-Γò¼├┤Γö£ΓòóΓö¼├║Γò¼├┤Γö£ΓòóΓö£├ºΓò¼├┤Γö£ΓòóΓö£├º monitoring/            # Prometheus + Grafana provisioning
-Γò¼├┤Γö£ΓòóΓö¼├║Γò¼├┤Γö£ΓòóΓö£├ºΓò¼├┤Γö£ΓòóΓö£├º tests/                 # 39 pytest tests with fake Redis
-Γò¼├┤Γö£ΓòóΓö¼├║Γò¼├┤Γö£ΓòóΓö£├ºΓò¼├┤Γö£ΓòóΓö£├º .github/workflows/ci.yml
-Γò¼├┤Γö£ΓòóΓö¼├║Γò¼├┤Γö£ΓòóΓö£├ºΓò¼├┤Γö£ΓòóΓö£├º docker-compose.yml
-Γò¼├┤Γö£ΓòóΓö¼├║Γò¼├┤Γö£ΓòóΓö£├ºΓò¼├┤Γö£ΓòóΓö£├º Dockerfile
-Γò¼├┤Γö£ΓòóΓö£ΓòóΓò¼├┤Γö£ΓòóΓö£├ºΓò¼├┤Γö£ΓòóΓö£├º requirements.txt
+├── app/
+│   ├── api/            # FastAPI routers: health, ingestion, metrics, WebSocket
+│   ├── core/           # Settings (pydantic-settings), logging, exceptions
+│   ├── db/
+│   ├── models/         # Pydantic models: LogEvent, MetricBucket, AnomalyAlert
+│   ├── services/       # Redis, ClickHouse, anomaly detector, WS manager, metrics
+│   └── workers/        # StreamWorker background task
+├── scripts/
+│   ├── mock_producer.py   # Realistic traffic generator
+│   ├── benchmark.py       # Throughput benchmark
+│   └── e2e_test.py        # End-to-end verification against real Redis
+├── monitoring/            # Prometheus + Grafana provisioning
+├── tests/                 # 39 pytest tests with fake Redis
+├── .github/workflows/ci.yml
+├── docker-compose.yml
+├── Dockerfile
+└── requirements.txt
 ```
 
 ## Configuration
