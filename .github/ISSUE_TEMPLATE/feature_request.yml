@@ -1,0 +1,29 @@
+name: Feature request
+description: Suggest an idea or improvement for this project.
+title: "[Feature]: "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem or motivation
+      description: What problem would this feature solve?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed solution
+      description: Describe the behavior or implementation you would like to see.
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives considered
+      description: Any other approaches or workarounds you have considered.
+  - type: textarea
+    id: extra
+    attributes:
+      label: Additional context
+      description: Mockups, references or related issues.
