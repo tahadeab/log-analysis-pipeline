@@ -2,6 +2,8 @@
 
 # Real-Time Distributed Log Analysis Pipeline
 
+[![Release](https://img.shields.io/github/v/release/tahadeab/log-analysis-pipeline?style=flat&logo=github)](https://github.com/tahadeab/log-analysis-pipeline/releases/latest)
+
 [![CI](https://github.com/tahadeab/log-analysis-pipeline/actions/workflows/ci.yml/badge.svg)](https://github.com/tahadeab/log-analysis-pipeline/actions/workflows/ci.yml)
 [![Docker Publish](https://github.com/tahadeab/log-analysis-pipeline/actions/workflows/docker-publish.yml/badge.svg)](https://github.com/tahadeab/log-analysis-pipeline/actions/workflows/docker-publish.yml)
 [![CodeQL](https://github.com/tahadeab/log-analysis-pipeline/actions/workflows/codeql.yml/badge.svg)](https://github.com/tahadeab/log-analysis-pipeline/actions/workflows/codeql.yml)
