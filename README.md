@@ -12,7 +12,10 @@
 [![FastAPI](https://img.shields.io/badge/FastAPI-005571?logo=fastapi)](https://fastapi.tiangolo.com/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
-A production-grade, fully asynchronous **real-time distributed log analysis pipeline** built with Python. Log events flow through a high-throughput async ingestion layer, are buffered on a Redis stream, aggregated and analyzed by a dedicated background worker, persisted to ClickHouse for long-term analytics, and broadcast live to WebSocket clients — all instrumented with Prometheus metrics and visualized in Grafana.
+> **In 30 seconds:** ingest logs over async HTTP → Redis Streams → background worker with Z-score anomaly detection → ClickHouse storage → live WebSocket metrics + Prometheus + Grafana dashboard.
+> **Try it:** `cp .env.example .env && docker compose up --build`, then open `http://localhost:8000/docs` (API) and `http://localhost:3000` (Grafana). The mock producer in `scripts/mock_producer.py` generates realistic traffic immediately.
+
+A production-grade, fully asynchronous **real-time distributed log analysis pipeline** built with Python. Log events flow through a high-throughput async ingestion layer, are buffered on a Redis stream, aggregated and analyzed by a dedicated background worker, persisted to ClickHouse for long-term analytics, and broadcast live to WebSocket clients - all instrumented with Prometheus metrics and visualized in Grafana.
 
 ## Architecture Overview
 
